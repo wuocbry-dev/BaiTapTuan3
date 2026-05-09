@@ -1,0 +1,53 @@
+@model StudentRegistration
+@{
+    ViewData["Title"] = "Đăng ký chuyên ngành";
+}
+
+<section class="card">
+    <div class="card-header">
+        <p class="label">Khoa CNTT</p>
+        <h1>Đăng ký chuyên ngành</h1>
+        <p class="description">
+            Nhập thông tin sinh viên để khoa CNTT biết trước số lượng đăng ký theo từng chuyên ngành.
+        </p>
+    </div>
+
+    <form asp-controller="Student" asp-action="ShowKQ" method="post" class="student-form" id="studentForm">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="MSSV"></label>
+            <input asp-for="MSSV" placeholder="Ví dụ: 22123456" />
+            <span asp-validation-for="MSSV" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="HoTen"></label>
+            <input asp-for="HoTen" placeholder="Nhập họ tên của bạn" />
+            <span asp-validation-for="HoTen" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DiemTB"></label>
+            <input asp-for="DiemTB" type="number" step="0.01" min="0" max="10" placeholder="Ví dụ: 8.25" />
+            <span asp-validation-for="DiemTB" class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ChuyenNganh"></label>
+            <select asp-for="ChuyenNganh">
+                <option value="">-- Chọn chuyên ngành --</option>
+                <option value="CNPM">CNPM - Công nghệ phần mềm</option>
+                <option value="HTTT">HTTT - Hệ thống thông tin</option>
+                <option value="ANM">ANM - An ninh mạng</option>
+                <option value="TTNT">TTNT - Trí tuệ nhân tạo</option>
+                <option value="MMT">MMT - Mạng máy tính</option>
+            </select>
+            <span asp-validation-for="ChuyenNganh" class="error"></span>
+        </div>
+
+        <button type="submit" class="btn-submit">Đăng ký</button>
+    </form>
+</section>

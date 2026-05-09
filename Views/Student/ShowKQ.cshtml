@@ -1,0 +1,21 @@
+@model StudentRegistration
+@{
+    ViewData["Title"] = "Kết quả đăng ký";
+}
+
+<section class="result-card">
+    <div class="success-icon">✓</div>
+    <h1>Đăng ký thành công</h1>
+
+    <p class="result-message">
+        Cảm ơn bạn <strong>@Model.MSSV</strong> - <strong>@Model.HoTen</strong>
+        đã đăng ký chuyên ngành <strong>@Model.ChuyenNganh</strong>.
+    </p>
+
+    <div class="count-box">
+        <span>Số lượng SV đã đăng ký ngành giống bạn là:</span>
+        <strong>@ViewBag.SoLuong</strong>
+    </div>
+
+    <a class="btn-back" asp-controller="Student" asp-action="Index">Đăng ký tiếp</a>
+</section>
